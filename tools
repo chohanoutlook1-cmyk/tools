@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>AI Premium Voice Optimizer | Dynamic Compression & Quality</title>
+  <meta name="description" content="Optimize AI premium voices with adjustable compression levels. Enhance clarity, reduce bandwidth, and improve performance. SEO-friendly tool with ad space & AdSense ready.">
+  <meta name="keywords" content="AI voice, premium voice, compression level, voice optimization, audio compression, AI speech, voice quality">
+  <meta name="author" content="AI Voice Tools">
+  <!-- Open Graph for social visibility -->
+  <meta property="og:title" content="AI Premium Voice Optimizer | Dynamic Compression">
+  <meta property="og:description" content="Adjust compression levels to optimize AI premium voices. SEO layout, ad spaces, AdSense integration.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://example.com/ai-voice-optimizer">
+  <!-- canonical (simulated) -->
+  <link rel="canonical" href="https://example.com/ai-voice-optimizer">
+
+  <!-- Google AdSense (simulated with placeholder ID, but visible as script) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+
+  <style>
+    /* ---- CSS Reset & Base ---- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f6f9fc 0%, #e9f1f8 100%);
+      color: #1a2b3e;
+      line-height: 1.5;
+      padding: 1.5rem 1rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Main container – responsive max width */
+    .app-wrapper {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* ---- Typography & SEO friendly headings ---- */
+    h1 {
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #0b3550, #1f6a9c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.25rem;
+      line-height: 1.2;
+    }
+
+    .subhead {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: #3c5a73;
+      margin-bottom: 2rem;
+      border-left: 4px solid #1f8fc2;
+      padding-left: 1rem;
+      font-weight: 400;
+      max-width: 70ch;
+    }
+
+    /* ---- Ad containers (designated ad spaces) ---- */
+    .ad-space {
+      background: #f0f6fe;
+      border: 2px dashed #aac7e0;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #4a6f8c;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.75rem 1rem;
+      margin: 1.5rem 0;
+      width: 100%;
+      min-height: 90px;
+      transition: background 0.2s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    }
+
+    .ad-space.adsense {
+      background: #ffffff;
+      border: 2px solid #dee8f2;
+      box-shadow: 0 4px 12px rgba(0, 40, 80, 0.05);
+    }
+
+    .ad-space.adsense ins {
+      display: block;
+      width: 100%;
+    }
+
+    /* Leaderboard ad (top) */
+    .ad-leaderboard {
+      min-height: 100px;
+    }
+
+    /* Rectangle ad (sidebar / mid) */
+    .ad-rectangle {
+      min-height: 250px;
+    }
+
+    /* Footer ad */
+    .ad-footer {
+      min-height: 90px;
+      margin-top: 2rem;
+    }
+
+    /* ---- Main tool card ---- */
+    .tool-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 42px;
+      box-shadow: 0 30px 50px -20px rgba(0, 40, 70, 0.25),
+                  0 0 0 1px rgba(255, 255, 255, 0.7) inset;
+      padding: 2rem 1.8rem;
+      transition: all 0.2s;
+      border: 1px solid rgba(255,255,255,0.7);
+    }
+
+    @media (max-width: 640px) {
+      .tool-card {
+        padding: 1.5rem 1.2rem;
+        border-radius: 32px;
+      }
+    }
+
+    /* Voice selection / compression controls */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+      margin: 1.5rem 0 1rem;
+    }
+
+    .slider-container {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-weight: 600;
+      color: #1d3f5c;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .compression-value {
+      background: #1f8fc2;
+      color: white;
+      padding: 0.2rem 0.9rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    input[type=range] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 8px;
+      background: linear-gradient(90deg, #b8d8ee, #1f8fc2);
+      border-radius: 20px;
+      outline: none;
+      transition: opacity 0.2s;
+    }
+
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      background: white;
+      border: 3px solid #0b5b84;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 60, 100, 0.3);
+      transition: 0.1s;
+    }
+
+    input[type=range]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+      background: #f0f9ff;
+    }
+
+    input[type=range]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      background: white;
+      border: 3px solid #0b5b84;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    /* Voice selector */
+    .voice-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .voice-option {
+      flex: 1 1 150px;
+      background: white;
+      border: 2px solid #dee8f2;
+      border-radius: 60px;
+      padding: 0.9rem 0.8rem;
+      text-align: center;
+      font-weight: 600;
+      color: #1d3f5c;
+      cursor: pointer;
+      transition: all 0.15s;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+      user-select: none;
+    }
+
+    .voice-option.selected {
+      background: #1f8fc2;
+      border-color: #1f8fc2;
+      color: white;
+      box-shadow: 0 10px 18px -8px #1f8fc2;
+    }
+
+    .voice-option:hover {
+      border-color: #1f8fc2;
+    }
+
+    /* Optimize button */
+    .btn-optimize {
+      width: 100%;
+      background: linear-gradient(135deg, #0b3550, #136b9c);
+      border: none;
+      border-radius: 60px;
+      padding: 1.2rem 1rem;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: white;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      margin: 1.8rem 0 0.5rem;
+      box-shadow: 0 18px 30px -12px #0a334c;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .btn-optimize:hover {
+      background: linear-gradient(135deg, #0f4366, #1a7db8);
+      transform: translateY(-2px);
+      box-shadow: 0 25px 35px -12px #0b3e5c;
+    }
+
+    .btn-optimize:active {
+      transform: translateY(2px);
+      box-shadow: 0 8px 20px -8px #0b3e5c;
+    }
+
+    /* Result panel */
+    .result-panel {
+      background: #f7fbfe;
+      border-radius: 32px;
+      padding: 1.6rem 1.4rem;
+      margin-top: 1.5rem;
+      border: 1px solid #cde0ee;
+      transition: all 0.3s;
+    }
+
+    .result-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0a3550;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      border-bottom: 2px solid #c4d9ea;
+      padding-bottom: 0.5rem;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .metric-item {
+      background: white;
+      border-radius: 20px;
+      padding: 1rem 0.8rem;
+      text-align: center;
+      box-shadow: 0 6px 14px rgba(0, 30, 60, 0.03);
+      border: 1px solid #e2eef9;
+    }
+
+    .metric-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #5e7d96;
+      font-weight: 600;
+    }
+
+    .metric-value {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: #1a5580;
+      line-height: 1.2;
+      margin-top: 0.2rem;
+      word-break: break-word;
+    }
+
+    .metric-unit {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #6f8fa8;
+      margin-left: 2px;
+    }
+
+    /* footer / inline seo text */
+    .seo-text {
+      margin: 2.5rem 0 1rem;
+      font-size: 0.9rem;
+      color: #3f5e77;
+      line-height: 1.6;
+      border-top: 1px solid #c6d9ea;
+      padding-top: 1.8rem;
+    }
+
+    .seo-text p {
+      max-width: 75ch;
+      margin-bottom: 0.8rem;
+    }
+
+    /* responsiveness */
+    @media (min-width: 768px) {
+      body { padding: 2rem 1.5rem; }
+      .metrics-grid { grid-template-columns: repeat(4, 1fr); }
+      .control-group { flex-direction: row; flex-wrap: wrap; align-items: flex-end; }
+      .slider-container { flex: 2 1 300px; }
+      .voice-selector { flex: 1 1 280px; }
+    }
+
+    /* util */
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0,0,0,0); border: 0;
+    }
+
+    .badge {
+      background: #d4e9fa;
+      border-radius: 40px;
+      padding: 0.2rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #11527a;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- Header -->
+    <header>
+      <h1>🎙️ AI Premium Voice Optimizer</h1>
+      <div class="subhead">Adjust compression levels · enhance clarity · reduce bandwidth for premium AI voices</div>
+    </header>
+
+    <!-- TOP LEADERBOARD AD SPACE (Google AdSense ready) -->
+    <div class="ad-space adsense ad-leaderboard" aria-label="Advertisement">
+      <!-- AdSense Ad Unit (simulated with placeholder) -->
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+           data-ad-slot="1234567890"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+        // (adsbygoogle = window.adsbygoogle || []).push({});
+        // commented to avoid errors on offline; uncomment when live with valid ID.
+        // For demonstration, we display a friendly placeholder.
+      </script>
+      <span style="opacity:0.7;">[ AdSense leaderboard – 728x90 ]</span>
+    </div>
+
+    <!-- Main tool card -->
+    <main>
+      <div class="tool-card">
+        <!-- Voice selection: AI premium voices -->
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <label class="badge">Step 1 · Select voice</label>
+            <span style="font-size:0.85rem; color:#3e6580;">AI premium</span>
+          </div>
+          <div class="voice-selector" role="group" aria-label="Choose AI premium voice">
+            <div class="voice-option selected" data-voice="aria" data-base-quality="95" data-base-bitrate="320">🎤 Aria (Neural)</div>
+            <div class="voice-option" data-voice="orion" data-base-quality="88" data-base-bitrate="256">🎤 Orion (Deep)</div>
+            <div class="voice-option" data-voice="luna" data-base-quality="92" data-base-bitrate="288">🎤 Luna (Bright)</div>
+            <div class="voice-option" data-voice="atlas" data-base-quality="85" data-base-bitrate="192">🎤 Atlas (Warm)</div>
+          </div>
+        </div>
+
+        <!-- Compression slider -->
+        <div class="control-group">
+          <div class="slider-container">
+            <div class="slider-label">
+              <span>🔊 Compression level</span>
+              <span class="compression-value" id="compressionDisplay">50%</span>
+            </div>
+            <input type="range" id="compressionSlider" min="0" max="100" value="50" step="1" aria-label="Compression level slider">
+            <div style="display: flex; justify-content: space-between; font-size:0.75rem; color:#4f718a;">
+              <span>Low (quality)</span>
+              <span>Balanced</span>
+              <span>High (bandwidth)</span>
+            </div>
+          </div>
+
+          <!-- quick info about selected voice -->
+          <div style="flex:1; min-width:150px; background:#e7f2fb; border-radius: 24px; padding:0.8rem 1rem; text-align:center;">
+            <span style="font-size:0.8rem; color:#2f5b78;">Selected voice</span>
+            <div style="font-weight:700; font-size:1.2rem; color:#0f4366;" id="selectedVoiceName">Aria (Neural)</div>
+          </div>
+        </div>
+
+        <!-- Optimize button -->
+        <button class="btn-optimize" id="optimizeBtn">
+          <span>⚡</span> Optimize voice
+        </button>
+
+        <!-- Result panel (dynamic metrics) -->
+        <div class="result-panel" id="resultPanel">
+          <div class="result-title">
+            <span>📊 Optimized output</span>
+          </div>
+          <div class="metrics-grid" id="metricsGrid">
+            <!-- filled via JS -->
+          </div>
+        </div>
+
+        <!-- ad rectangle inside tool card – responsive, non-intrusive -->
+        <div class="ad-space adsense ad-rectangle" style="margin-top: 2rem; min-height: 120px;">
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+               data-ad-slot="9876543210"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+          <span style="opacity:0.7;">[ AdSense in-content – responsive ]</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- SEO friendly content & ad footer -->
+    <section class="seo-text">
+      <p><strong>Why optimize AI premium voices?</strong> Our tool helps you balance audio quality and bandwidth by adjusting compression levels. Higher compression reduces file size and streaming latency, while lower compression preserves rich premium voice details. Perfect for real-time AI voice agents, podcasts, and embedded systems.</p>
+      <p>Select from four premium AI voices (Aria, Orion, Luna, Atlas) and dynamically adjust the compression slider. The optimization algorithm recalibrates bitrate, quality score, and estimated bandwidth in real time. Use the results to make informed decisions for your voice applications.</p>
+      <p style="font-size:0.8rem;">* This is a functional demo. Google AdSense integration uses placeholder IDs for demonstration; replace with your own AdSense Ad Unit ID for monetization.</p>
+    </section>
+
+    <!-- BOTTOM AD SPACE (footer) -->
+    <div class="ad-space adsense ad-footer">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+           data-ad-slot="1122334455"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <span style="opacity:0.7;">[ AdSense footer – 728x90 ]</span>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ---------- DOM elements ----------
+      const voiceOptions = document.querySelectorAll('.voice-option');
+      const compressionSlider = document.getElementById('compressionSlider');
+      const compressionDisplay = document.getElementById('compressionDisplay');
+      const selectedVoiceName = document.getElementById('selectedVoiceName');
+      const optimizeBtn = document.getElementById('optimizeBtn');
+      const metricsGrid = document.getElementById('metricsGrid');
+
+      // ---------- State ----------
+      let currentVoice = {
+        element: voiceOptions[0], // Aria selected by default
+        voiceId: 'aria',
+        baseQuality: 95,
+        baseBitrate: 320
+      };
+
+      // initialize selected voice display
+      selectedVoiceName.textContent = currentVoice.element.textContent.trim();
+
+      // ---------- Helper: update metrics based on compression, voice ----------
+      function computeMetrics(compressionPercent) {
+        // compressionPercent: 0 (low compression) .. 100 (high compression)
+        // Higher compression => lower bitrate & lower quality, but bandwidth savings.
+        const comp = compressionPercent / 100; // 0..1
+
+        // base values from selected voice
+        const baseQ = currentVoice.baseQuality;
+        const baseB = currentVoice.baseBitrate;
+
+        // Quality factor: from 100% down to 65% at max compression (realistic)
+        const qualityFactor = 1 - (comp * 0.35); // 1 .. 0.65
+        const qualityScore = Math.round(baseQ * qualityFactor);
+
+        // Bitrate: reduce up to 70% of base at max compression
+        const bitrateFactor = 1 - (comp * 0.7); // 1 .. 0.3
+        const bitrate = Math.round(baseB * bitrateFactor);
+
+        // Bandwidth savings percentage relative to base bitrate (approx)
+        const bandwidthSaved = Math.round((1 - bitrateFactor) * 100);
+
+        // Estimated bandwidth in MB per minute: base bitrate 320kbps = 2.4 MB/min approx
+        // 1 kbps = 0.0075 MB/min (since 1 byte = 8 bits; 320kbps = 40KB/s = 2.4MB/min)
+        const dataRateMBmin = (bitrate * 0.0075).toFixed(2);
+
+        // Clarity index (derived from quality and bitrate, scaled)
+        const clarityIndex = Math.round((qualityScore * 0.6 + (bitrate / 3.2) * 0.4));
+
+        return {
+          quality: qualityScore,
+          bitrate: bitrate,
+          bandwidthSaved: bandwidthSaved,
+          dataRate: parseFloat(dataRateMBmin),
+          clarity: Math.min(100, clarityIndex)
+        };
+      }
+
+      // ---------- Render metrics into grid ----------
+      function renderMetrics(metrics) {
+        const html = `
+          <div class="metric-item">
+            <div class="metric-label">Quality score</div>
+            <div class="metric-value">${metrics.quality}<span class="metric-unit">/100</span></div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-label">Bitrate</div>
+            <div class="metric-value">${metrics.bitrate}<span class="metric-unit">kbps</span></div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-label">Bandwidth saved</div>
+            <div class="metric-value">${metrics.bandwidthSaved}<span class="metric-unit">%</span></div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-label">Data rate</div>
+            <div class="metric-value">${metrics.dataRate}<span class="metric-unit">MB/min</span></div>
+          </div>
+          <div class="metric-item" style="grid-column: span 2; background:#e5f1fb;">
+            <div class="metric-label">Clarity index</div>
+            <div class="metric-value">${metrics.clarity}<span class="metric-unit">/100</span></div>
+          </div>
+          <div class="metric-item" style="grid-column: span 2; background:#e5f1fb;">
+            <div class="metric-label">Compression level</div>
+            <div class="metric-value" style="font-size:1.4rem;">${compressionSlider.value}%</div>
+          </div>
+        `;
+        metricsGrid.innerHTML = html;
+      }
+
+      // ---------- update UI from current slider + voice ----------
+      function updateOptimization(shouldRender = true) {
+        const compValue = parseInt(compressionSlider.value, 10);
+        compressionDisplay.textContent = compValue + '%';
+
+        // update slider background for better UX (optional)
+        // (already gradient, but fine)
+
+        if (shouldRender) {
+          const metrics = computeMetrics(compValue);
+          renderMetrics(metrics);
+        }
+      }
+
+      // ---------- Voice selection handler ----------
+      voiceOptions.forEach(option => {
+        option.addEventListener('click', function(e) {
+          // remove selected class from all
+          voiceOptions.forEach(v => v.classList.remove('selected'));
+          this.classList.add('selected');
+
+          // update currentVoice data
+          currentVoice = {
+            element: this,
+            voiceId: this.dataset.voice,
+            baseQuality: parseFloat(this.dataset.baseQuality),
+            baseBitrate: parseFloat(this.dataset.baseBitrate)
+          };
+
+          // update display name (strip emoji and extra spaces)
+          const rawText = this.textContent.trim();
+          // extract the name after emoji
+          const nameMatch = rawText.match(/[A-Za-z]+(?:\s*\([^)]*\))?/g);
+          selectedVoiceName.textContent = nameMatch ? nameMatch[0].trim() : rawText.replace(/[🎤\s]+/g, ' ').trim();
+          
+          // live update metrics based on new voice and current compression
+          updateOptimization(true);
+        });
+      });
+
+      // ---------- Slider event ----------
+      compressionSlider.addEventListener('input', function() {
+        // update display only, not full metrics until optimize? 
+        // but for dynamic feel, we update display and also metrics live (modern UX)
+        compressionDisplay.textContent = this.value + '%';
+        // live preview: update metrics immediately (makes it more dynamic)
+        const metrics = computeMetrics(parseInt(this.value, 10));
+        renderMetrics(metrics);
+      });
+
+      // ---------- Optimize button action (could be used to "commit" but we'll animate) ----------
+      optimizeBtn.addEventListener('click', function() {
+        // simulate optimization with a brief animation
+        optimizeBtn.style.transform = 'scale(0.98)';
+        setTimeout(() => { optimizeBtn.style.transform = ''; }, 120);
+
+        // compute fresh metrics with current state
+        const compValue = parseInt(compressionSlider.value, 10);
+        const metrics = computeMetrics(compValue);
+        renderMetrics(metrics);
+
+        // also update display (already ok)
+        compressionDisplay.textContent = compValue + '%';
+
+        // small "done" feedback
+        const originalText = optimizeBtn.innerHTML;
+        optimizeBtn.innerHTML = '<span>✅</span> Optimized!';
+        setTimeout(() => {
+          optimizeBtn.innerHTML = originalText;
+        }, 900);
+      });
+
+      // ---------- Initial render ----------
+      // set default slider to 50 (already), compute and render
+      window.addEventListener('load', function() {
+        // ensure voice name correct
+        selectedVoiceName.textContent = currentVoice.element.textContent.replace(/[🎤\s]+/g, ' ').trim();
+        // initial metrics
+        updateOptimization(true);
+      });
+
+      // Also if any voice option has selected class but not aria? We force default aria if none selected (just in case)
+      if (!document.querySelector('.voice-option.selected')) {
+        voiceOptions[0].classList.add('selected');
+        currentVoice = {
+          element: voiceOptions[0],
+          voiceId: voiceOptions[0].dataset.voice,
+          baseQuality: parseFloat(voiceOptions[0].dataset.baseQuality),
+          baseBitrate: parseFloat(voiceOptions[0].dataset.baseBitrate)
+        };
+      }
+
+      // Trigger initial update after setting currentVoice from DOM
+      updateOptimization(true);
+
+      // fix for any edge where currentVoice not set
+      if (!currentVoice) {
+        const first = voiceOptions[0];
+        currentVoice = {
+          element: first,
+          voiceId: first.dataset.voice,
+          baseQuality: parseFloat(first.dataset.baseQuality),
+          baseBitrate: parseFloat(first.dataset.baseBitrate)
+        };
+        first.classList.add('selected');
+      }
+    })();
+  </script>
+  <!-- Ensure that AdSense scripts are not executed twice; we included the main script in head.
+       For demonstration, no additional script is needed. -->
+</body>
+</html>
